@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="675" viewBox="0 0 900 675" role="img" aria-labelledby="title desc">
+  <title id="title">Placeholder foto produk</title>
+  <desc id="desc">Placeholder lokal stabil untuk produk tanpa foto.</desc>
+  <rect width="900" height="675" fill="#eef2ea"/>
+  <circle cx="450" cy="318" r="148" fill="#ffffff" opacity=".76"/>
+  <rect x="335" y="245" width="230" height="170" rx="30" fill="#315c46" opacity=".86"/>
+  <path d="M374 380l60-68 44 48 31-34 53 54" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="510" cy="292" r="20" fill="#ffffff"/>
+</svg>

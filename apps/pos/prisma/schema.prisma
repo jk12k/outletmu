@@ -1,0 +1,674 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  OWNER
+  MANAGER
+  CASHIER
+  KITCHEN
+  STAFF
+  MEMBER
+}
+
+enum MemberBalanceLedgerType {
+  TOPUP
+  PAYMENT
+  REFUND
+  ADJUSTMENT
+}
+
+enum TopUpTransactionStatus {
+  PENDING
+  PAID
+  EXPIRED
+  FAILED
+}
+
+enum Plan {
+  STARTER
+  POS_BASIC
+  PRO_AUTOMATION
+  BUSINESS_CUSTOM
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAST_DUE
+  CANCELLED
+  TRIALING
+}
+
+enum ProductAvailability {
+  AVAILABLE
+  SOLD_OUT
+  HIDDEN
+}
+
+enum ProductOptionType {
+  SINGLE
+  MULTIPLE
+}
+
+enum OrderSource {
+  QR_TABLE
+  POS
+  WALK_IN
+  TAKEAWAY
+}
+
+enum OrderStatus {
+  WAITING
+  PROCESSING
+  READY
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  REFUNDED
+}
+
+enum PaymentMethod {
+  CASH
+  QRIS
+  CARD
+  TRANSFER
+  MEMBER_BALANCE
+}
+
+enum TransactionStatus {
+  SUCCESS
+  PENDING
+  FAILED
+  REFUNDED
+}
+
+enum ExpenseCategory {
+  RAW_MATERIAL
+  SALARY
+  RENT
+  UTILITIES
+  MARKETING
+  MAINTENANCE
+  OTHER
+}
+
+enum StockLogType {
+  OPNAME
+  ADJUSTMENT
+  IN
+  OUT
+  WASTE
+}
+
+enum AttendanceType {
+  CHECK_IN
+  CHECK_OUT
+}
+
+enum AttendanceSource {
+  WHATSAPP_OPENCLAW
+  WEB_FACE
+}
+
+enum AttendanceStatus {
+  VALID
+  NEED_REVIEW
+  REJECTED
+}
+
+enum AttendanceVerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum AttendanceLateStatus {
+  NOT_APPLICABLE
+  ON_TIME
+  LATE
+}
+
+model User {
+  id                     String                  @id @default(cuid())
+  email                  String                  @unique
+  name                   String
+  passwordHash           String
+  role                   Role                    @default(STAFF)
+  isActive               Boolean                 @default(true)
+  isSystemAdmin          Boolean                 @default(false)
+  failedLoginAttempts    Int                     @default(0)
+  lockedUntil            DateTime?
+  lastFailedLoginAt      DateTime?
+  failed2faAttempts      Int                     @default(0)
+  twoFactorLockedUntil   DateTime?
+  twoFactorEnabled       Boolean                 @default(false)
+  twoFactorRequired      Boolean                 @default(true)
+  twoFactorSecret        String?
+  twoFactorConfirmedAt   DateTime?
+  memberships            OutletMember[]
+  twoFactorRecoveryCodes TwoFactorRecoveryCode[]
+  orders                 Order[]                 @relation("CashierOrders")
+  expenses               Expense[]
+  stockLogs              StockLog[]
+  auditLogs              AuditLog[]
+  attendanceLogs         AttendanceLog[]
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+
+  @@index([email])
+}
+
+model TwoFactorRecoveryCode {
+  id        String    @id @default(cuid())
+  userId    String
+  codeHash  String
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Outlet {
+  id                             String                        @id @default(cuid())
+  slug                           String                        @unique
+  name                           String
+  brandName                      String                        @default("Outletmu")
+  type                           String                        @default("cafe")
+  logoUrl                        String?
+  coverUrl                       String?
+  address                        String
+  city                           String
+  whatsapp                       String?
+  phone                          String?
+  isOpen                         Boolean                       @default(true)
+  openHours                      String                        @default("08.00 - 22.00")
+  timezone                       String                        @default("Asia/Jakarta")
+  averagePrepTimeMinutes         Int                           @default(18)
+  taxRate                        Float                         @default(10)
+  serviceRate                    Float                         @default(5)
+  qrisEnabled                    Boolean                       @default(true)
+  receiptPaperSize               String                        @default("58mm")
+  receiptAutoPrint               Boolean                       @default(false)
+  attendanceClockInTime          String                        @default("08:00")
+  attendanceClockOutTime         String                        @default("17:00")
+  attendanceLateToleranceMinutes Int                           @default(10)
+  members                        OutletMember[]
+  attendanceLogs                 AttendanceLog[]
+  tables                         OutletTable[]
+  menuSessions                   MenuSession[]
+  customerMembers                CustomerMember[]
+  memberBalanceLedgers           CustomerMemberBalanceLedger[]
+  topUpTransactions              TopUpTransaction[]
+  staffFaceTemplates             StaffFaceTemplate[]
+  categories                     Category[]
+  products                       Product[]
+  orders                         Order[]
+  transactions                   Transaction[]
+  expenses                       Expense[]
+  stockLogs                      StockLog[]
+  auditLogs                      AuditLog[]
+  subscription                   Subscription?
+  createdAt                      DateTime                      @default(now())
+  updatedAt                      DateTime                      @updatedAt
+}
+
+model OutletMember {
+  id               String              @id @default(cuid())
+  outletId         String
+  userId           String
+  role             Role
+  whatsappPhone    String?
+  faceDescriptor   Json?
+  faceRegisteredAt DateTime?
+  faceUpdatedAt    DateTime?
+  isActive         Boolean             @default(true)
+  outlet           Outlet              @relation(fields: [outletId], references: [id], onDelete: Cascade)
+  user             User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attendanceLogs   AttendanceLog[]
+  faceTemplates    StaffFaceTemplate[]
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  @@unique([outletId, userId])
+  @@index([userId])
+  @@index([outletId, role])
+  @@index([outletId, whatsappPhone])
+}
+
+model StaffFaceTemplate {
+  id         String           @id @default(cuid())
+  outletId   String
+  staffId    String
+  label      String?
+  descriptor Json
+  source     AttendanceSource @default(WHATSAPP_OPENCLAW)
+  isActive   Boolean          @default(true)
+  outlet     Outlet           @relation(fields: [outletId], references: [id], onDelete: Cascade)
+  staff      OutletMember     @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  @@index([outletId, staffId, isActive])
+  @@index([staffId, isActive])
+}
+
+model OutletTable {
+  id           String        @id @default(cuid())
+  outletId     String
+  number       String
+  name         String
+  token        String        @unique
+  capacity     Int           @default(2)
+  area         String        @default("Indoor")
+  isActive     Boolean       @default(true)
+  outlet       Outlet        @relation(fields: [outletId], references: [id], onDelete: Cascade)
+  orders       Order[]
+  menuSessions MenuSession[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@unique([outletId, number])
+  @@index([outletId, isActive])
+}
+
+model MenuSession {
+  id        String       @id @default(cuid())
+  token     String       @unique
+  outletId  String
+  tableId   String?
+  expiresAt DateTime
+  createdAt DateTime     @default(now())
+  isRevoked Boolean      @default(false)
+  outlet    Outlet       @relation(fields: [outletId], references: [id], onDelete: Cascade)
+  table     OutletTable? @relation(fields: [tableId], references: [id], onDelete: SetNull)
+
+  @@index([outletId])
+  @@index([tableId])
+  @@index([expiresAt])
+}
+
+model CustomerMember {
+  id                String                        @id @default(cuid())
+  outletId          String
+  name              String
+  phone             String?
+  email             String?
+  emailVerifiedAt   DateTime?
+  role              Role                          @default(MEMBER)
+  balance           Int                           @default(0)
+  isActive          Boolean                       @default(true)
+  deletedAt         DateTime?
+  outlet            Outlet                        @relation(fields: [outletId], references: [id], onDelete: Cascade)
+  orders            Order[]
+  balanceLedgers    CustomerMemberBalanceLedger[]
+  topUpTransactions TopUpTransaction[]
+  createdAt         DateTime                      @default(now())
+  updatedAt         DateTime                      @updatedAt
+
+  @@unique([outletId, phone])
+  @@unique([outletId, email])
+  @@index([outletId, isActive])
+  @@index([outletId, deletedAt])
+}
+
+model CustomerMemberBalanceLedger {
+  id            String                  @id @default(cuid())
+  memberId      String
+  outletId      String
+  type          MemberBalanceLedgerType
+  amount        Int
+  balanceBefore Int
+  balanceAfter  Int
+  referenceId   String?
+  note          String?
+  createdAt     DateTime                @default(now())
+  member        CustomerMember          @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  outlet        Outlet                  @relation(fields: [outletId], references: [id], onDelete: Cascade)
+
+  @@index([memberId, createdAt])
+  @@index([outletId, createdAt])
+  @@index([outletId, type])
+  @@index([referenceId])
+}
+
+model TopUpTransaction {
+  id                String                 @id @default(cuid())
+  outletId          String
+  memberId          String
+  amount            Int
+  status            TopUpTransactionStatus @default(PENDING)
+  paymentMethod     String?
+  providerReference String?                @unique
+  expiresAt         DateTime
+  paidAt            DateTime?
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
+  outlet            Outlet                 @relation(fields: [outletId], references: [id], onDelete: Cascade)
+  member            CustomerMember         @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@index([outletId, memberId, createdAt])
+  @@index([outletId, status, createdAt])
+  @@index([memberId, status])
+  @@index([expiresAt])
+}
+
+model CustomerEmailOtp {
+  id            String    @id @default(cuid())
+  email         String
+  codeHash      String
+  purpose       String    @default("MEMBER_REGISTER")
+  outletId      String
+  menuSessionId String?
+  expiresAt     DateTime
+  consumedAt    DateTime?
+  attempts      Int       @default(0)
+  createdAt     DateTime  @default(now())
+
+  @@index([email])
+  @@index([outletId])
+  @@index([expiresAt])
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  outletId    String
+  name        String
+  slug        String
+  description String?
+  sortOrder   Int       @default(0)
+  isActive    Boolean   @default(true)
+  outlet      Outlet    @relation(fields: [outletId], references: [id], onDelete: Cascade)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([outletId, slug])
+  @@index([outletId, isActive])
+}
+
+model Product {
+  id                String              @id @default(cuid())
+  outletId          String
+  categoryId        String
+  name              String
+  description       String
+  price             Int
+  compareAtPrice    Int?
+  cost              Int                 @default(0)
+  image             String?
+  badges            String[]            @default([])
+  availability      ProductAvailability @default(AVAILABLE)
+  stock             Int                 @default(0)
+  lowStockThreshold Int                 @default(0)
+  sku               String
+  isActive          Boolean             @default(true)
+  outlet            Outlet              @relation(fields: [outletId], references: [id], onDelete: Cascade)
+  category          Category            @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  options           ProductOption[]
+  orderItems        OrderItem[]
+  stockLogs         StockLog[]
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  @@unique([outletId, sku])
+  @@index([outletId, categoryId, isActive])
+}
+
+model ProductOption {
+  id                  String               @id @default(cuid())
+  productId           String
+  name                String
+  required            Boolean              @default(false)
+  type                ProductOptionType
+  sortOrder           Int                  @default(0)
+  appliesWhenOptionId String?
+  appliesWhenValueId  String?
+  product             Product              @relation(fields: [productId], references: [id], onDelete: Cascade)
+  values              ProductOptionValue[]
+  modifiers           OrderItemModifier[]
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+
+  @@index([productId, sortOrder])
+}
+
+model ProductOptionValue {
+  id         String              @id @default(cuid())
+  optionId   String
+  name       String
+  priceDelta Int                 @default(0)
+  available  Boolean             @default(true)
+  sortOrder  Int                 @default(0)
+  option     ProductOption       @relation(fields: [optionId], references: [id], onDelete: Cascade)
+  modifiers  OrderItemModifier[]
+  createdAt  DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+
+  @@index([optionId, sortOrder])
+}
+
+model Order {
+  id                   String          @id @default(cuid())
+  outletId             String
+  tableId              String?
+  cashierId            String?
+  customerMemberId     String?
+  code                 String          @unique
+  source               OrderSource
+  customerName         String?
+  notes                String?
+  subtotal             Int
+  serviceCharge        Int
+  tax                  Int
+  total                Int
+  status               OrderStatus     @default(WAITING)
+  paymentStatus        PaymentStatus   @default(UNPAID)
+  paymentMethod        PaymentMethod?
+  mockPaymentToken     String?         @unique
+  mockPaymentExpiresAt DateTime?
+  mockPaymentScannedAt DateTime?
+  estimatedReadyAt     DateTime?
+  outlet               Outlet          @relation(fields: [outletId], references: [id], onDelete: Cascade)
+  table                OutletTable?    @relation(fields: [tableId], references: [id], onDelete: SetNull)
+  cashier              User?           @relation("CashierOrders", fields: [cashierId], references: [id], onDelete: SetNull)
+  customerMember       CustomerMember? @relation(fields: [customerMemberId], references: [id], onDelete: SetNull)
+  items                OrderItem[]
+  transaction          Transaction?
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+
+  @@index([outletId, status, createdAt])
+  @@index([outletId, source])
+  @@index([customerMemberId])
+  @@index([mockPaymentScannedAt])
+}
+
+model OrderItem {
+  id          String              @id @default(cuid())
+  orderId     String
+  productId   String?
+  productName String
+  categoryId  String?
+  image       String?
+  basePrice   Int
+  quantity    Int
+  note        String?
+  totalPrice  Int
+  unitCost    Int                 @default(0)
+  totalCost   Int                 @default(0)
+  order       Order               @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product?            @relation(fields: [productId], references: [id], onDelete: SetNull)
+  modifiers   OrderItemModifier[]
+  createdAt   DateTime            @default(now())
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model OrderItemModifier {
+  id          String              @id @default(cuid())
+  orderItemId String
+  optionId    String?
+  valueId     String?
+  optionName  String
+  valueName   String
+  priceDelta  Int                 @default(0)
+  orderItem   OrderItem           @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  option      ProductOption?      @relation(fields: [optionId], references: [id], onDelete: SetNull)
+  value       ProductOptionValue? @relation(fields: [valueId], references: [id], onDelete: SetNull)
+
+  @@index([orderItemId])
+}
+
+model Transaction {
+  id           String            @id @default(cuid())
+  outletId     String
+  orderId      String            @unique
+  receiptToken String?           @unique
+  amount       Int
+  paidAmount   Int?
+  changeAmount Int               @default(0)
+  method       PaymentMethod
+  status       TransactionStatus @default(SUCCESS)
+  paidAt       DateTime?         @default(now())
+  cashierId    String?
+  voidedAt     DateTime?
+  voidReason   String?
+  voidedById   String?
+  outlet       Outlet            @relation(fields: [outletId], references: [id], onDelete: Cascade)
+  order        Order             @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  createdAt    DateTime          @default(now())
+
+  @@index([outletId, paidAt])
+}
+
+model Expense {
+  id            String          @id @default(cuid())
+  outletId      String
+  category      ExpenseCategory
+  amount        Int
+  date          DateTime
+  note          String?
+  attachmentUrl String?
+  createdById   String
+  deletedAt     DateTime?
+  outlet        Outlet          @relation(fields: [outletId], references: [id], onDelete: Cascade)
+  createdBy     User            @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([outletId, date])
+  @@index([outletId, category])
+  @@index([outletId, deletedAt])
+  @@index([createdById])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  outletId   String
+  userId     String?
+  action     String
+  entityType String
+  entityId   String?
+  message    String?
+  metadata   Json?
+  outlet     Outlet   @relation(fields: [outletId], references: [id], onDelete: Cascade)
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt  DateTime @default(now())
+
+  @@index([outletId, createdAt])
+  @@index([outletId, action])
+  @@index([entityType, entityId])
+}
+
+model StockLog {
+  id            String       @id @default(cuid())
+  outletId      String
+  productId     String
+  type          StockLogType
+  quantity      Int
+  previousStock Int
+  newStock      Int
+  note          String?
+  createdById   String?
+  outlet        Outlet       @relation(fields: [outletId], references: [id], onDelete: Cascade)
+  product       Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdBy     User?        @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt     DateTime     @default(now())
+
+  @@index([outletId, createdAt])
+  @@index([productId, createdAt])
+}
+
+model AttendanceLog {
+  id                       String                       @id @default(cuid())
+  outletId                 String
+  staffId                  String?
+  userId                   String?
+  type                     AttendanceType
+  source                   AttendanceSource             @default(WHATSAPP_OPENCLAW)
+  photoPath                String?
+  faceDescriptor           Json?
+  faceDistance             Float?
+  faceVerified             Boolean                      @default(false)
+  faceFailureReason        String?
+  whatsappPhone            String?
+  matchedAttendanceId      String?
+  verificationStatus       AttendanceVerificationStatus @default(PENDING)
+  verifiedAt               DateTime?
+  verifiedById             String?
+  rejectReason             String?
+  lateStatus               AttendanceLateStatus         @default(NOT_APPLICABLE)
+  scheduledClockInMinutes  Int?
+  scheduledClockOutMinutes Int?
+  messageTimestamp         DateTime
+  recordedAt               DateTime                     @default(now())
+  note                     String?
+  status                   AttendanceStatus             @default(VALID)
+  deletedAt                DateTime?
+  deletedById              String?
+  outlet                   Outlet                       @relation(fields: [outletId], references: [id], onDelete: Cascade)
+  staff                    OutletMember?                @relation(fields: [staffId], references: [id], onDelete: SetNull)
+  user                     User?                        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt                DateTime                     @default(now())
+  updatedAt                DateTime                     @updatedAt
+
+  @@index([outletId])
+  @@index([outletId, deletedAt])
+  @@index([outletId, staffId, type, messageTimestamp])
+  @@index([outletId, whatsappPhone, messageTimestamp])
+  @@index([outletId, userId, messageTimestamp])
+  @@index([outletId, verificationStatus])
+  @@index([outletId, lateStatus])
+  @@index([deletedById])
+  @@index([matchedAttendanceId])
+  @@index([messageTimestamp])
+  @@index([type])
+  @@index([status])
+}
+
+model Subscription {
+  id                String             @id @default(cuid())
+  outletId          String             @unique
+  currentPlan       Plan
+  status            SubscriptionStatus @default(ACTIVE)
+  renewalDate       DateTime
+  outletActiveCount Int                @default(1)
+  addOns            Json               @default("[]")
+  features          Json               @default("[]")
+  outlet            Outlet             @relation(fields: [outletId], references: [id], onDelete: Cascade)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+}

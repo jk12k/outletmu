@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="675" viewBox="0 0 900 675" role="img" aria-labelledby="title desc">
+  <title id="title">Placeholder produk makanan</title>
+  <desc id="desc">Placeholder lokal stabil untuk makanan tanpa foto.</desc>
+  <rect width="900" height="675" fill="#f4f2ec"/>
+  <circle cx="450" cy="330" r="158" fill="#ffffff" opacity=".8"/>
+  <ellipse cx="450" cy="360" rx="170" ry="64" fill="#d7dfcf"/>
+  <ellipse cx="450" cy="338" rx="124" ry="47" fill="#fff7dc"/>
+  <path d="M365 318c62-44 116-44 170 0" fill="none" stroke="#9a5b2e" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="414" cy="338" r="18" fill="#315c46"/><circle cx="483" cy="330" r="16" fill="#c5533d"/>
+</svg>

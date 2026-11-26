@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="675" viewBox="0 0 900 675" role="img" aria-labelledby="title desc">
+  <title id="title">Placeholder produk snack</title>
+  <desc id="desc">Placeholder lokal stabil untuk snack tanpa foto.</desc>
+  <rect width="900" height="675" fill="#fff4e5"/>
+  <circle cx="450" cy="318" r="150" fill="#ffffff" opacity=".76"/>
+  <path d="M326 405h248l-26 44H352l-26-44z" fill="#9a5b2e"/>
+  <path d="M374 244l33 150h-55l-25-128 47-22zM450 229l7 165h-57l-3-146 53-19zM526 247l-31 147h-57l38-160 50 13z" fill="#f3b64f"/>
+  <path d="M351 276l44-17M407 252l43-15M480 265l40-10" stroke="#fff1c7" stroke-width="12" stroke-linecap="round"/>
+</svg>

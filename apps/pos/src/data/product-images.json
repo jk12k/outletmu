@@ -1,0 +1,47 @@
+{
+  "defaultPlaceholder": "/images/products/placeholders/generic.svg",
+  "categoryPlaceholders": {
+    "coffee": "/images/products/placeholders/coffee.svg",
+    "nonCoffee": "/images/products/placeholders/non-coffee.svg",
+    "snack": "/images/products/placeholders/snack.svg",
+    "food": "/images/products/placeholders/food.svg"
+  },
+  "skuImages": {
+    "COF-AMR-HOT": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
+    "COF_AMR_HOT": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80",
+    "COF-AMR-ICE": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=80",
+    "COF-ICE-AMR": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=80",
+    "COF-CAP-REG": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=80",
+    "COF-LAT-HOT": "https://images.unsplash.com/photo-1529892485617-25f63cd7b1e9?auto=format&fit=crop&w=900&q=80",
+    "COF-LAT-REG": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80",
+    "COF_LAT_REG": "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=900&q=80",
+    "COF-SENJA-SUSU": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80",
+    "COF-SGN-LAT": "https://images.unsplash.com/photo-1568649929103-28ffbefaca1e?auto=format&fit=crop&w=900&q=80",
+    "COF-KSG-ARN": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=900&q=80",
+    "COF-MNL-FLR": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=80",
+    "NCO-LEM-TEA": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=80",
+    "NCO-MAT-LAT": "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=80",
+    "NCO-CHO-ICE": "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=900&q=80",
+    "NCO-CHO-LAT": "https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=900&q=80",
+    "NCO-LYC-TEA": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=80",
+    "TEA-LYC-EG": "https://images.unsplash.com/photo-1523906630133-f6934a1ab2b9?auto=format&fit=crop&w=900&q=80",
+    "TEA-MNG-SPK": "https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=900&q=80",
+    "SNK-FRF-REG": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=80",
+    "SNK-CHW-BBQ": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=900&q=80",
+    "SNK-ONR-REG": "https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=900&q=80",
+    "FOO-RBO-KTS": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80",
+    "FOO-NGR-SENJA": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80",
+    "FOO-MGR-SPC": "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=80",
+    "FOO-MGR": "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=80",
+    "MAIN-TRF-CHK": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80",
+    "MAIN-BEF-CBN": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80",
+    "DST-BSQ-CHK": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=80",
+    "DST-CRS-ALM": "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=900&q=80",
+    "BND-BRN-TWO": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80"
+  },
+  "landingCollections": {
+    "featuredProducts": ["COF-SENJA-SUSU", "COF-CAP-REG", "NCO-LEM-TEA", "FOO-RBO-KTS"],
+    "bestSellerProducts": ["COF-AMR-HOT", "COF-ICE-AMR", "SNK-FRF-REG", "FOO-NGR-SENJA"],
+    "signatureProducts": ["COF-SGN-LAT", "COF-SENJA-SUSU", "MAIN-BEF-CBN", "DST-BSQ-CHK"]
+  }
+}

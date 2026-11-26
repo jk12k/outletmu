@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="675" viewBox="0 0 900 675" role="img" aria-labelledby="title desc">
+  <title id="title">Placeholder foto produk</title>
+  <desc id="desc">Ilustrasi sederhana untuk produk tanpa foto.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f4f0e8"/>
+      <stop offset="1" stop-color="#e4ebdf"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="675" fill="url(#bg)"/>
+  <circle cx="450" cy="300" r="118" fill="#ffffff" opacity="0.74"/>
+  <path d="M377 321c22 51 124 51 146 0l20-76H357l20 76z" fill="#2f6b4f" opacity="0.86"/>
+  <path d="M543 258h28c31 0 31 49 0 49h-40" fill="none" stroke="#2f6b4f" stroke-width="20" stroke-linecap="round"/>
+  <path d="M392 224c0-28 28-28 28-56M450 224c0-28 28-28 28-56M508 224c0-28 28-28 28-56" fill="none" stroke="#8a6a3d" stroke-width="14" stroke-linecap="round" opacity="0.68"/>
+  <rect x="314" y="390" width="272" height="18" rx="9" fill="#2f6b4f" opacity="0.18"/>
+</svg>

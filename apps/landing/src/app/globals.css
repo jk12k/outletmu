@@ -1,0 +1,142 @@
+@import "@fontsource/plus-jakarta-sans/latin-400.css";
+@import "@fontsource/plus-jakarta-sans/latin-500.css";
+@import "@fontsource/plus-jakarta-sans/latin-600.css";
+@import "@fontsource/plus-jakarta-sans/latin-700.css";
+@import "@fontsource/plus-jakarta-sans/latin-800.css";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans:
+    "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --om-ink-950: #0F1728;
+  --om-ink-900: #162235;
+  --om-slate-700: #475467;
+  --om-slate-600: #667085;
+  --om-slate-400: #98A2B3;
+  --om-surface-0: #FFFFFF;
+  --om-surface-50: #F8FAFC;
+  --om-surface-100: #F2F4F7;
+  --om-sand-50: #F7F3ED;
+  --om-primary: #10233F;
+  --om-primary-hover: #0B1A31;
+  --om-brand-green: #16A56F;
+  --om-brand-green-hover: #0E7A55;
+  --om-brand-green-soft: #EAF8F1;
+  --om-border: #D0D5DD;
+  --om-accent-warm: #8B6B3E;
+  --background: var(--om-sand-50);
+  --foreground: var(--om-ink-950);
+  --primary: var(--om-primary);
+  --cream: var(--om-sand-50);
+  --surface: var(--om-surface-0);
+  --muted: var(--om-slate-600);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #080F1F;
+  --foreground: var(--om-surface-50);
+  --primary: var(--om-primary);
+  --cream: var(--om-sand-50);
+  --surface: var(--om-ink-950);
+  --muted: rgba(248, 250, 252, 0.68);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  background: var(--background);
+  color: var(--foreground);
+  font-family:
+    "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings:
+    "kern" 1,
+    "liga" 1;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color 0.24s ease,
+    color 0.24s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+main {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+  html,
+  body,
+  main {
+    overflow-x: hidden;
+  }
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+picture,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+::selection {
+  background: rgba(16, 35, 63, 0.16);
+  color: var(--om-ink-950);
+}
+
+.dark ::selection {
+  background: rgba(248, 250, 252, 0.22);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

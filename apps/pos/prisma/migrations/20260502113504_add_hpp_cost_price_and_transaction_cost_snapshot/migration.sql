@@ -1,0 +1,6 @@
+-- AlterTable
+ALTER TABLE "OrderItem" ADD COLUMN     "totalCost" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "unitCost" INTEGER NOT NULL DEFAULT 0;
+
+-- AlterTable
+ALTER TABLE "Transaction" ALTER COLUMN "paidAt" DROP NOT NULL;

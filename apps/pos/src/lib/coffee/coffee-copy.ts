@@ -1,0 +1,72 @@
+import type { CoffeeCopy, CoffeeLanguage } from "@/types/coffee";
+
+export const coffeeCopy: Record<CoffeeLanguage, CoffeeCopy> = {
+  id: {
+    navHome: "Home",
+    navStory: "Cerita",
+    navMenu: "Menu",
+    navGallery: "Galeri",
+    navLocation: "Lokasi",
+    whatsapp: "Chat WhatsApp",
+    heroEyebrow: "Specialty Coffee / Local Coffee House",
+    heroSecondaryCta: "Lihat Menu Favorit",
+    storyEyebrow: "Cerita Kami",
+    storyTitle: "Berawal dari ritual sederhana.",
+    menuEyebrow: "Menu Favorit",
+    menuTitle: "Pilihan rasa yang paling dicari.",
+    menuDescription: "Signature drink dan menu harian yang aman untuk pagi, sore, atau dibawa pergi.",
+    experienceEyebrow: "Coffee Experience",
+    experienceTitle: "Ritme coffee shop lokal, dibuat lebih premium.",
+    promoEyebrow: "Signature of The Month",
+    promoTitle: "Kopi Susu Gula Aren",
+    promoDescription: "Manis gula aren, espresso yang lembut, dan susu creamy untuk rasa yang dekat.",
+    galleryEyebrow: "Gallery",
+    galleryTitle: "Suasana yang hangat, visual yang hidup.",
+    testimonialEyebrow: "Community",
+    testimonialTitle: "Cerita pelanggan harian.",
+    testimonialDisclaimer: "Kumpulan cerita kurasi untuk menggambarkan suasana pelanggan.",
+    locationEyebrow: "Location & Hours",
+    locationTitle: "Lokasi dan jam buka.",
+    addressLabel: "Alamat",
+    hoursLabel: "Jam buka",
+    contactLabel: "WhatsApp",
+    finalCtaLabel: "Siap mampir",
+    poweredBy: "Powered by Tokomu"
+  },
+  en: {
+    navHome: "Home",
+    navStory: "Story",
+    navMenu: "Menu",
+    navGallery: "Gallery",
+    navLocation: "Location",
+    whatsapp: "Chat WhatsApp",
+    heroEyebrow: "Specialty Coffee / Local Coffee House",
+    heroSecondaryCta: "Explore Favorites",
+    storyEyebrow: "Our Story",
+    storyTitle: "Started from a simple ritual.",
+    menuEyebrow: "Signature Menu",
+    menuTitle: "Daily favorites, crafted with care.",
+    menuDescription: "Signature drinks and everyday choices for mornings, evenings, or takeaway.",
+    experienceEyebrow: "Coffee Experience",
+    experienceTitle: "A local coffee rhythm, made more premium.",
+    promoEyebrow: "Signature of The Month",
+    promoTitle: "Palm Sugar Milk Coffee",
+    promoDescription: "Palm sugar sweetness, smooth espresso, and creamy milk in a familiar cup.",
+    galleryEyebrow: "Gallery",
+    galleryTitle: "Warm mood, living details.",
+    testimonialEyebrow: "Community",
+    testimonialTitle: "Stories from daily guests.",
+    testimonialDisclaimer: "Curated stories to represent the guest atmosphere.",
+    locationEyebrow: "Location & Hours",
+    locationTitle: "Find us and plan your visit.",
+    addressLabel: "Address",
+    hoursLabel: "Opening hours",
+    contactLabel: "WhatsApp",
+    finalCtaLabel: "Ready to visit",
+    poweredBy: "Powered by Tokomu"
+  }
+};
+
+export function getCoffeeCopy(lang: CoffeeLanguage) {
+  return coffeeCopy[lang] ?? coffeeCopy.id;
+}

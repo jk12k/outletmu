@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="675" viewBox="0 0 900 675" role="img" aria-labelledby="title desc">
+  <title id="title">Placeholder produk non-kopi</title>
+  <desc id="desc">Placeholder lokal stabil untuk minuman non-kopi tanpa foto.</desc>
+  <rect width="900" height="675" fill="#eef7f3"/>
+  <circle cx="450" cy="318" r="150" fill="#ffffff" opacity=".76"/>
+  <path d="M376 218h148l-18 246H394l-18-246z" fill="#58a78d"/>
+  <path d="M394 287h112l-11 149h-90l-11-149z" fill="#d9f4eb"/>
+  <path d="M530 198l-90 112" fill="none" stroke="#27684f" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="415" cy="336" r="14" fill="#f6d365"/><circle cx="477" cy="371" r="16" fill="#f6d365"/>
+</svg>
